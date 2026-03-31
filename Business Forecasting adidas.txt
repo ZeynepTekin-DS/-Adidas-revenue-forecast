@@ -1,0 +1,47 @@
+📊 PROJE: Adidas Global Gelir Tahmini ve Zaman Serisi Analizi (2000-2026)
+
+UYGULAMA LİNKİ (Hugging Face / GitHub): https://huggingface.co/spaces/zeynepptkn/Adidas-revenue-forecast
+
+PROJE ÖZETİ: 📖 Bu çalışma, spor giyim devi Adidas'ın 2000-2021 yılları arasındaki 21 yıllık çeyreklik gelir verilerini kullanarak, gelecekteki finansal performansını öngörmek amacıyla geliştirilmiştir. Proje, geçmiş verilerdeki trend ve mevsimsellik yapılarını analiz ederek, 2026 mali yılı için stratejik bir gelir projeksiyonu sunmaktadır.
+
+KULLANILAN YÖNTEMLER:
+
+    Zaman Serisi Analizi (Time Series Analysis): 📈 21 yıllık tarihsel verinin durağanlık kontrolü ve mevsimsel döngülerinin incelenmesi.
+
+    İstatistiksel Testler (ADF Test): 📏 Verinin durağanlığını ölçmek için Augmented Dickey-Fuller testi uygulanmış, p-değeri 0.90'dan 0.0003'e düşürülerek serinin modellemeye uygunluğu matematiksel olarak kanıtlanmıştır.
+
+    Tahminleme Modeli (ARIMA): 🤖 Verideki trend ve otokorelasyon yapısını en iyi temsil eden ARIMA (1,1,1) modeli seçilerek gelecek tahminleri üretilmiştir.
+
+VERİ ÖN İŞLEME (PREPROCESSING):
+
+    Stationarity & Differencing: 🧹 Verideki yukarı yönlü trendi temizlemek ve seriyi durağan hale getirmek için birinci derece fark alma (Differencing, d=1) işlemi uygulanmıştır.
+
+    Model Optimization: 🖇️ Veri setinin otokorelasyon (ACF) ve kısmi otokorelasyon (PACF) grafikleri analiz edilerek en optimize parametreler belirlenmiştir.
+
+    Model Persistence (Joblib): 💾 Eğitilen model, tekrar kullanılabilirlik ve canlı sistemlere entegrasyon amacıyla joblib kütüphanesi kullanılarak .pkl formatında kaydedilmiştir.
+
+ÖNEMLİ SONUÇLAR:
+
+    🏆 2026 Gelir Tahminleri: Yapılan analizler sonucunda Adidas'ın 2026 yılında gelirlerinin çeyreklik bazda 5.1 milyar € ile 5.7 milyar € arasında dalgalanacağı öngörülmektedir.
+    'Mevsimsel Kalp Atışı' Etkisi: 📉 Model, Adidas'ın her yılın 1. ve 3. çeyreklerinde zirve yapan, 2. ve 4. çeyreklerinde ise geri çekilen son derece düzenli bir "mevsimsel ritme" sahip olduğunu kanıtlamıştır. Bu durum, stratejik stok yönetimi ve pazarlama planlaması için güvenilir bir temel sunmaktadır.
+
+NOTLAR:
+
+    Görselleştirme: 🎨 Matplotlib ve Plotly kütüphaneleri kullanılarak hazırlanan "Training Data vs Predictions" grafiği ile geçmiş gerçek veriler ve gelecekteki kırmızı kesikli tahmin çizgileri arasındaki uyum dinamik olarak gözlemlenebilmektedir.
+
+Haklısın Zeynep, o "canlı uygulama" ve "arayüz" kısmını atlamışız. Hemen o profesyonel dokunuşu da ekleyelim. Senin Adidas projen artık sadece bir analiz değil, yaşayan bir "Gelir Tahmin Dashboard'u" formatına büründü.
+
+İşte şablonun eksik kalan o can alıcı Arayüz ve Dağıtım kısımlarının uyarlanmış hali:
+
+ARAYÜZ (INTERFACE):
+
+    Arayüz: 🎨 Streamlit kütüphanesi ile hazırlanan interaktif dashboard sayesinde; kullanıcılar Adidas'ın geçmiş çeyrek verilerini filtreleyebilmekte ve tek bir tuşla 2026 ARIMA tahminlerini dinamik grafikler (Plotly) üzerinden izleyebilmektedir.
+
+    Görselleştirme Mimarisi: 📊 Kullanıcı dostu sliderlar ve butonlar ile verinin durağanlaştırılmış hali (Differencing) ile ham hali arasında geçiş yapma imkanı sunulmuştur.
+
+CANLI DAĞITIM (DEPLOYMENT):
+
+    Model Paketleme: 📦 Eğitilen ARIMA(1,1,1) modeli, tüm istatistiksel ağırlıklarıyla birlikte joblib kullanılarak paketlenmiş (adidas_arima_model.pkl) ve modelin her seferinde yeniden eğitilmesine gerek kalmadan anlık sonuç üretmesi sağlanmıştır.
+
+Hazırlayan: Zeynep Tekin
+Tarih: 27.03.2026
